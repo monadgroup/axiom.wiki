@@ -1,0 +1,150 @@
+Maxim is the scripting language that is used to program nodes.
+
+Language goals:
+
+ - Easily use low-level DSP concepts
+ - Bind values to UI controls
+ - Support various types of values
+ - Allow conversions between types of numbers
+
+The following value types are supported:
+
+ - `num`
+ - `midi`
+
+A `num` value actually consists of two values, one for left channel and one for right. A `midi` value is a stream of note data. Both types can be operated on, and have various functions for use.
+
+There are UI controls, which are displayed inside the node in the form of knobs, sliders, buttons, graph editors and scopes for `num`; keyboards and piano rolls for `midi`. These controls should be able to be 'bound' to a value inside the language, allowing the value to affect the control state, and vice versa. Additionally, controls can be 'bound' across multiple nodes with wires. Hence, wires are effectively two-way, although they typically are used in a one-directional manner. There is also a plug control, which does not display a value or allow modification, but allows binding from a wire to a value in the language.
+
+## Basic Syntax
+
+The language mostly follows C-style syntax, with some differences:
+
+ - Variables are declared when first assigned (no `var`)
+ - No semicolons
+ - No branching yet - this includes if, for, while, switch, etc.
+ - No function declarations yet - only built-in functions may be used
+
+## Form
+
+Alongside a type, values also have various 'tags'. For example, `num` values have a tag specifying their form, which is used to optionally convert between different types of floating-point value.
+
+For example, if we have a note value and wish to convert it to a frequency:
+
+```
+n = :A6
+f = [freq] n
+
+// or just
+f = [freq] :A6
+```
+
+Note that these conversions must be explicit, and variable declarations do not intrinsically have a tag (like they might have a type). This means that, for example:
+
+```
+n = :A6
+out = sinWave(n)
+```
+
+Will give a wave at the frequency of the MIDI value of `A6`, as opposed to a wave at the frequency of the note `A6`. To do that, we would need to write this:
+
+```
+n = :A6
+out = sinWave([freq] n)
+```
+
+There are various short-hand postfixes that can be added to a value to specify it is of a specific type. For example,
+
+```
+y = 10Hz
+```
+
+Tags can also have parameters, for example to specify a frequency range when converting from 0->1 to a frequency:
+
+```
+n = [lin 0, 1] 0.5 // a linear value between 0 and 1
+f = [freq 0Hz, 20KHz] n // a frequency between 0Hz and 20KHz
+```
+
+This is equivalent to:
+
+```
+n = [0, 1] 0.5
+f = [freq 0Hz, 20KHz] n
+```
+
+As `lin` is the default form. Or alternatively just:
+
+```
+n = 0.5
+f = [freq 0Hz, 20KHz] n
+```
+
+Note that tag parameters work identically to function parameters, in that forms are ignored. In this case, however, specifying `K` as it modifies the value (multiplies by 1000), and `Hz` is present to make the sample easier to read. The snippet below is identical in behaviour.
+
+```
+n = 0.5
+f = [freq 0, 20000] n
+```
+
+As `0, 1` are the default values for arguments to `lin`.
+
+There are also various 'form aliases':
+
+ - `basic` = `lin 0, 1`
+ - `wave` = `lin -1, 1`
+
+## Controls
+
+Controls are presented to the script as one or more variables. The variable syntax for a control is:
+
+```
+name:type.prop
+```
+
+The `prop` is optional, and defaults to `value`. `type` can be any one of `value`, `toggle`, `graph`, `scope`, `keyboard`, `roll`, or `plug`. `name` is optional and defaults to `""`.
+
+Each of the types are documented below:
+
+### Value
+
+A knob or slider, based on the dimensions of the control. Only property is `value` (`num [basic]`).
+
+### Toggle
+
+A toggle button. Only property is `value` (`num [basic]`), equal to 0 when off, 1 when on. Setting to 0 turns off, else turns on.
+
+### Graph
+
+A linear graph editor, often used for editing envelopes. Has several properties:
+
+ - `marker` (`num [basic]`) - the marker section that the graph playback should currently be in. Playback will either pause or loop when reaching the end of the section, until the section is changed.
+ - `speed` (`num [basic]`) - the speed of playback. Can be set negatively to go backwards.
+ - `value` (`num [basic]`) - the value at the current playback position.
+
+### Scope
+
+A scope for displaying output values. Only property is `value`, ( `num [wave]`)
+
+### Keyboard
+
+A keyboard for displaying notes and playing things. Only property is `value` (`midi`).
+
+### Roll
+
+A piano roll for editing notes. Has several properties:
+
+ - `speed` (`num [basic]`) - the speed of playback. Can be set negatively to go backwards.
+ - `value` (`midi`) - the note event stream.
+
+### Plug
+
+A plug for connecting a wire. Only property is `value`, of any type.
+
+### Example
+
+Let's create a sine wave keyboard with a volume knob.
+
+```
+:plug = sineWave(:keys) * Volume:knob
+```
