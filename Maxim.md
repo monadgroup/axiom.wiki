@@ -146,5 +146,5 @@ A plug for connecting a wire. Only property is `value`, of any type.
 Let's create a sine wave keyboard with a volume knob.
 
 ```
-:plug = sineWave(:keys) * Volume:knob
+:plug = sineWave(:keys) * Volume:value
 ```
