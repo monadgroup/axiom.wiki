@@ -103,7 +103,7 @@ Below is a list of all available forms, and potential conversions. If a conversi
     - conversion from `db` applies power curve of `remapped (x / 20)^10 / 2`.
     - conversion from `q` applies curve of `remapped (1 - 1 / 2x) / 0.999`.
     - conversion from `res` applies curve of _something_.
- - `freq [max=20K]` (postfix of `Hz`) a frequency value between `[min]` and `[max]`.
+ - `freq [max=20K]` (postfix of `Hz`) a frequency value between 0 and `[max]`.
     - conversion from `lin` applies power curve of `max^(remapped x)`.
     - conversion from `note` converts to note frequency where A5 is 440Hz.
  - `note`: a MIDI note value
