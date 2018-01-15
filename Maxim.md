@@ -53,11 +53,11 @@ n = :A6
 out = sinWave([freq] n)
 ```
 
-You can change a value to have a certain form without converting with the `as` operator:
+You can change a value to have a certain form without converting with the `->` operator:
 
 ```
 n = 5
-out = sinWave([freq] n as [note])
+out = sinWave([freq] n->[note])
 ```
 
 There are various short-hand postfixes that can be added to a value to specify it is of a specific type. For example,
