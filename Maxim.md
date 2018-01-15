@@ -22,7 +22,7 @@ The language mostly follows C-style syntax, with some differences:
 
  - Variables are declared when first assigned (no `var`)
  - No semicolons
- - No branching yet - this includes if, for, while, switch, etc.
+ - No flow control yet - this includes if, for, while, switch, etc.
  - No function declarations yet - only built-in functions may be used
 
 ## Form
@@ -39,7 +39,7 @@ f = [freq] n
 f = [freq] :A6
 ```
 
-Note that these conversions must be explicit, and variable declarations do not intrinsically have a tag (like they might have a type). This means that, for example:
+Note that these conversions must be explicit, and variable declarations do not intrinsically have a tag (like they might have a type) - rather, tags are associated with the actual value passed around. This means that, for example:
 
 ```
 n = :A6
@@ -51,6 +51,13 @@ Will give a wave at the frequency of the MIDI value of `A6`, as opposed to a wav
 ```
 n = :A6
 out = sinWave([freq] n)
+```
+
+You can change a value to have a certain form without converting with the `as` operator:
+
+```
+n = 5
+out = sinWave([freq] n as [note])
 ```
 
 There are various short-hand postfixes that can be added to a value to specify it is of a specific type. For example,
@@ -102,9 +109,13 @@ Controls are presented to the script as one or more variables. The variable synt
 name:type.prop
 ```
 
-The `prop` is optional, and defaults to `value`. `type` can be any one of `value`, `toggle`, `graph`, `scope`, `keyboard`, `roll`, or `plug`. `name` is optional and defaults to `""`.
+The `prop` is optional, and defaults to `value`. `type` can be any one of `label`, `value`, `toggle`, `graph`, `scope`, `keyboard`, `roll`, or `plug`. `name` is optional and defaults to `""`.
 
 Each of the types are documented below:
+
+### Label
+
+A label to display a value. Display is in the format `Name: [formatted value]`. Only property is `value` (`num [basic]`), formatted value is based on the form of `value`.
 
 ### Value
 
