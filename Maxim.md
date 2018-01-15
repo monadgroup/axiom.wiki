@@ -96,6 +96,31 @@ f = [freq 0, 20000] n
 
 As `0, 1` are the default values for arguments to `lin`.
 
+Below is a list of all available forms, and potential conversions. If a conversion is not specified, it is a direct one.
+
+ - `lin [min=0], [max=1]`: a linear value between `[min]` and `[max]` (note that the value doesn't have to fall in this range, it's simply used for conversions that require a range.
+    - conversion from `freq` applies log curve of `remapped log_fmax(x)`.
+    - conversion from `db` applies power curve of `remapped (x / 20)^10 / 2`.
+    - conversion from `q` applies curve of `remapped (1 - 1 / 2x) / 0.999`.
+    - conversion from `res` applies curve of _something_.
+ - `freq [max=20K]` (postfix of `Hz`) a frequency value between `[min]` and `[max]`.
+    - conversion from `lin` applies power curve of `max^(remapped x)`.
+    - conversion from `note` converts to note frequency where A5 is 440Hz.
+ - `note`: a MIDI note value
+    - conversion from `freq` converts to note where A5 is 440Hz.
+ - `db` (postfix of `dB`) a measure of relative amplitude.
+    - conversion from `lin` applies log curve of `20 * log10(max(0.00001, (remapped x)*2))`.
+ - `q` (postfix of `q`) a resonance amount [0..infinity] for a filter.
+    - conversion from `lin` applies curve of `1 / (-2(remapped x) * 0.999 + 2)`.
+    - conversion from `res` applies curve of _something_.
+ - `res` (postfix of `r`) a resonance range [0..1] for a filter.
+    - conversion from `lin` applies curve of _something_.
+    - conversion from `q` applies curve of _something_.
+ - `seconds` (postfix of `m`) a measure of time in seconds
+    - conversion from `beats` uses current BPM.
+ - `beats` (postfix of `b`) a measure of time in beats
+    - conversion from `seconds` uses current BPM.
+
 There are also various 'form aliases':
 
  - `basic` = `lin 0, 1`
