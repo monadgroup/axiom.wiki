@@ -14,33 +14,38 @@ a ^ b	raises a to the power of b
 
 **Math**
 
-```
-cos(x)			cos of x
-sin(x)			sin of x
-tan(x)			tan of x
-acos(x)			acos of x
-asin(x)			asin of x
-atan(x)			atan of x
-atan2(y, x)		atan of y/x with correct quadrant
-log(x)			log_e(x)
-log2(x)			log_2(x)
-log10(x)		log_10(x)
-logb(b, x)		log_b(x)
-sqrt(a)			sqrt of a
-hypot(a, b)		sqrt of a^2 + b^2
-ceil(x)			round up value
-floor(x)		round down value
-round(x)		round value to nearest hole
-abs(x)			absolute of x
-min(...x)		minimum value
-max(...x)		maximum value
-clamp(x, min, max)	clamp x between min and max
-mix(a, b, v)		mix between a and b by v
-step(edge, x)		returns 0 if x < edge, else 1
-noise(min=-1, max=1)	random number between min and max
 
-E			natural
-PI			pi
+```
+pure num cos(num x)				cos of x
+pure num sin(num x)				sin of x
+pure num tan(num x)				tan of x
+pure num acos(num x)				acos of x
+pure num asin(num x)				asin of x
+pure num atan(num x)				atan of x
+pure num atan2(num y, num x)			atan of y/x with correct quadrant
+pure num log(num x)				log_e(x)
+pure num log2(num x)				log_2(x)
+pure num log10(num x)				log_10(x)
+pure num logb(num b, num x)			log_b(x)
+pure num sqrt(num a)				sqrt of a
+pure num hypot(num a, num b)			sqrt of a^2 + b^2
+pure num ceil(num x)				round up value
+pure num floor(num x)				round down value
+pure num round(num x)				round value to nearest hole
+pure num abs(num x)				absolute of x
+pure num min(num ...x)				minimum value
+pure num max(num ...x)				maximum value
+pure num clamp(num x, num min, num max)	clamp x between min and max
+pure num mix(num a, num b, num v)		mix between a and b by v
+pure num step(num edge, num x)			returns 0 if x < edge, else 1
+pure num if(num cond, num t, num f)		returns t if cond != 0, else f
+pure num, num pan(num x, num pan)		pans a number to left and right
+pure num sequence(num n, num ...x)		returns the interpolated nth param, modulo number of params
+
+num noise(min=-1, max=1)			random number between min and max
+
+const num E					natural
+const num PI					pi
 ```
 
 **Filters**
@@ -62,17 +67,14 @@ num triOsc(num freq, num phase)		a triangle wave
 num rmpOsc(num freq, num phase)		a ramp wave
 ```
 
-**Utilities**
+**Time**
 
 ```
-num if(num cond, num t, num f)			returns t if cond != 0, else f
-num, num pan(num x, num pan)			pans a number to left and right
 num amplitude(num x)				calcules average amplitude of wave x
 num delay(num x, num d, const num r=d)		returns x in d seconds, reserves size of r
 num next(num x)					returns x in the next sample
 num hold(num x, num gate, num else=0)		takes x on rising trig and returns it until trig falls
 num accum(num x, num gate, num base=0)		accumulates x while trig is on, else returns else
-num sequence(num n, num ...x)			returns the interpolated nth param, modulo number of params
 ```
 
 ## `midi` functions
