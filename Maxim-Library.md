@@ -4,12 +4,12 @@
 **Operators**
 
 ```
-a + b
-a - b
-a * b
-a / b
-a % b
-a ^ b
+a + b	adds numbers
+a - b	subtracts numbers
+a * b	multiplies numbers
+a / b	divides numbers
+a % b	gets remainder of a / b
+a ^ b	raises a to the power of b
 ```
 
 **Math**
