@@ -3,6 +3,8 @@
 
 **Operators**
 
+The return value from all operators is pure.
+
 ```
 a + b	adds numbers
 a - b	subtracts numbers
@@ -39,7 +41,7 @@ pure num clamp(num x, num min, num max)	clamp x between min and max
 pure num mix(num a, num b, num v)		mix between a and b by v
 pure num step(num edge, num x)			returns 0 if x < edge, else 1
 pure num if(num cond, num t, num f)		returns t if cond != 0, else f
-pure num, num pan(num x, num pan)		pans a number to left and right
+pure num pan(num x, num pan)		pans a number to left and right
 pure num sequence(num n, num ...x)		returns the interpolated nth param, modulo number of params
 
 num noise(min=-1, max=1)			random number between min and max
