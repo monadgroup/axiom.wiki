@@ -70,8 +70,8 @@ num, num pan(num x, num pan)			pans a number to left and right
 num amplitude(num x)				calcules average amplitude of wave x
 num delay(num x, num d, const num r=d)		returns x in d seconds, reserves size of r
 num next(num x)					returns x in the next sample
-num hold(num x, num trig, num else=0)		takes x on rising trig and returns it until trig falls
-num accum(num x, num trig, num else=0)		accumulates x while trig is on, else returns else
+num hold(num x, num gate, num else=0)		takes x on rising trig and returns it until trig falls
+num accum(num x, num gate, num base=0)		accumulates x while trig is on, else returns else
 num sequence(num n, num ...x)			returns the interpolated nth param, modulo number of params
 ```
 
