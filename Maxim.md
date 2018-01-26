@@ -1,3 +1,4 @@
+
 Maxim is the scripting language that is used to program nodes.
 
 Language goals:
@@ -18,12 +19,49 @@ There are UI controls, which are displayed inside the node in the form of knobs,
 
 ## Basic Syntax
 
-The language mostly follows C-style syntax, with some differences:
+The language mostly follows C-like syntax, with some differences:
 
- - Variables are declared when first assigned (no `var`)
+ - Variables are declared when first assigned (no `var`), types are inferenced
  - No semicolons
  - No flow control yet - this includes if, for, while, switch, etc.
  - No function declarations yet - only built-in functions may be used
+ - Functions can have multiple return values
+ - Single-line comments are defined with `#`, multiline with `/* */`
+
+Variables have the following attributes, all of which are inferenced.
+
+ - Constant: if marked as constant, will always have the same value
+ - Type: type of value, can be `num` or `midi`.
+
+Functions have the following attributes:
+
+ - Purity: if marked as pure, return type will be `const` if all inputs are `const`.
+ - Return types: the types of values returned by the function (functions can have multiple return values)
+ - Parameter list
+
+Parameters have the following attributes:
+
+ - Constant: if marked as constant, a `const` type must be used.
+ - Type: type of value that must be used, can be `num` or `midi`.
+ - Default: if provided, a default value that can be used if no value is provided on call. No parameters without defaults can appear after those with defaults.
+ - Variadic: the last parameter may be marked as variadic, meaning any number of values can be passed in.
+
+The list of operators, functions and constants is documented in the [[Maxim Library]] page.
+
+Some notes on the semantics of multiple return values:
+
+ - If the result of a function returning multiple values is passed as an argument in a function, the return values will be 'spread'. That is,
+     ```
+     # assuming `num, num getValues()` is a function, and `takeValues(num, num)` is a function
+     takeValues(getValues())
+     ```
+     is equivalent to
+     ```
+     a, b = getValues()
+     takeValues(a, b)
+     ```
+
+ - 'void' functions (i.e. ones that don't return a value), simply don't have any return types. There currently aren't any cases of this in the standard library since it doesn't make much sense for DSP, but it could potentially happen.
 
 ## Form
 
@@ -35,7 +73,7 @@ For example, if we have a note value and wish to convert it to a frequency:
 n = :A6
 f = [freq] n
 
-// or just
+# or just
 f = [freq] :A6
 ```
 
@@ -69,8 +107,8 @@ y = 10Hz
 Tags can also have parameters, for example to specify a frequency range when converting from 0->1 to a frequency:
 
 ```
-n = [lin 0, 1] 0.5 // a linear value between 0 and 1
-f = [freq 0Hz, 20KHz] n // a frequency between 0Hz and 20KHz
+n = [lin 0, 1] 0.5      # a linear value between 0 and 1
+f = [freq 0Hz, 20KHz] n # a frequency between 0Hz and 20KHz
 ```
 
 This is equivalent to:
