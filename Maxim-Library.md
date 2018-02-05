@@ -77,7 +77,8 @@ num rmpOsc(num freq, num phase)		a ramp wave
 
 ```
 num amplitude(num x)				calcules average amplitude of wave x
-num delay(num x, num d, const num r=d)		returns x in d seconds, reserves size of r
+num delay(num x, const num d)		        returns x in d seconds
+num resDelay(num x, num d, const num r)         returns x in d seconds, reserves size of r
 num next(num x)					returns x in the next sample
 num hold(num x, num gate, num else=0)		takes x on rising trig and returns it until trig falls
 num accum(num x, num gate, num base=0)		accumulates x while trig is on, else returns else
