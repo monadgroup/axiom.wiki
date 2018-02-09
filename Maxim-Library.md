@@ -53,6 +53,7 @@ pure [lin] num combine(num left, num right)		returns a num with left of left, ri
 pure [T] num swap([T] num x)				returns a num with left and right swapped
 [lin] num noise(num min=-1, num max=1)			random number between min and max
 [lin] num active(num x)					whether the active flag is enabled
+[T] num withActive([T] num x, num active)		returns x with custom active flag
 
 const num E					natural
 const num PI					pi
