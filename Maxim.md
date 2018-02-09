@@ -23,9 +23,8 @@ The language mostly follows C-like syntax, with some differences:
 
  - Variables are declared when first assigned (no `var`), types are inferenced
  - No semicolons
- - No flow control yet - this includes if, for, while, switch, etc.
- - No function declarations yet - only built-in functions may be used
- - Functions can have multiple return values
+ - No flow control - this includes if, for, while, switch, etc.
+ - No function declarations - only built-in functions may be used
  - Single-line comments are defined with `#`, multiline with `/* */`
 
 Variables have the following attributes, all of which are inferenced.
@@ -44,7 +43,7 @@ Parameters have the following attributes:
  - Constant: if marked as constant, a `const` type must be used.
  - Type: type of value that must be used, can be `num` or `midi`.
  - Default: if provided, a default value that can be used if no value is provided on call. No parameters without defaults can appear after those with defaults.
- - Variadic: the last parameter may be marked as variadic, meaning any number of values can be passed in.
+ - Variadic: the last parameter may be marked as variadic, meaning any number of values can be passed in (this is typed though).
 
 The list of operators, functions and constants is documented in the [[Maxim Library]] page.
 
@@ -62,6 +61,8 @@ Some notes on the semantics of multiple return values:
      ```
 
  - 'void' functions (i.e. ones that don't return a value), simply don't have any return types. There currently aren't any cases of this in the standard library since it doesn't make much sense for DSP, but it could potentially happen.
+
+It's also possible to have arrays of values, always 16 values wide. There is also a special type of control, called an `extract` control - this is the _only_ type of control that can contain an array value (and can only ever contain arrays). Anything connected to an extract control becomes an 'extractor', which is instantiated for each item in the array - any nodes connected to extractors become extractors themselves, unless the connection is through an extract control.
 
 ## Form
 
@@ -194,7 +195,7 @@ A linear graph editor, often used for editing envelopes. Has several properties:
 
  - `marker` (`num [basic]`) - the marker section that the graph playback should currently be in. Playback will either pause or loop when reaching the end of the section, until the section is changed.
  - `speed` (`num [basic]`) - the speed of playback. Can be set negatively to go backwards.
- - `value` (`num [basic]`) - the value at the current playback position.
+ - `value` (`num [basic]`) - the value at the current playback position, active when not finished.
 
 ### Scope
 
