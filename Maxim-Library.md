@@ -104,9 +104,6 @@ Note that `midi` values _aren't_ dual-channel like `num`s. For any case where a 
 
 ```
 midi (midi a) + (midi b)	combines midi events
-midi (midi a) - (midi b)	gets the first midi stream only with notes in the second stream
-midi (midi a) * (midi b)	combines midi notes
-midi (midi a) / (midi b)	gets the first midi stream without the note in the second stream
 ```
 
 **Splitting**
@@ -131,7 +128,15 @@ midi[] voices(midi input, num[] lastActive)	puts the midi input into voices, las
 ```
 midi setChannel(midi input, num channel)
 midi setNote(num note, num velocity)
-midi setNoteOff()
+midi setNoteOff(midi input)
 midi setAftertouch(num x)
 midi setPitchWheel(num x)
+```
+
+**Combining**
+
+```
+midi intersect(midi a, midi b)	combines midi events
+midi exclude(midi a, midi b)	gets events from A unless they're the same note as in B
+midi fold(midi ...)		returns midi events from the first active stream
 ```
