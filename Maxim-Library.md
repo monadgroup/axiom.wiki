@@ -58,6 +58,8 @@ pure [T] num ceil([T] num x)				round up value
 pure [T] num floor([T] num x)				round down value
 pure [T] num round([T] num x)				round value to nearest hole
 pure [T] num abs([T] num x)				absolute of x
+pure [T] num toRad([T] num deg)				converts degrees to radians
+pure [T] num toDeg([T] num rad)				converts radians to degrees
 pure [T] num min([T] num ...x)				minimum value
 pure [T] num max([T] num ...x)				maximum value
 pure [T] num clamp([T] num x, num min, num max)	clamp x between min and max
