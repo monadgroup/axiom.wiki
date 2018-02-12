@@ -11,12 +11,29 @@ The return value from all operators is pure.
 Active if either input is:
 [T] num ([T] num a) + (num b)	adds numbers
 [T] num ([T] num a) - (num b)	subtracts numbers
+[T] num ([T] num a) & (num b)	bitwise-ANDs numbers
+[T] num ([T] num a) | (num b)	bitwise-ORs numbers
+[T] num ([T] num a) ^^ (num b)	bitwise-XORs numbers
 
 Active if both inputs are:
 [T] num ([T] num a) * (num b)	multiplies numbers
 [T] num ([T] num a) / (num b)	divides numbers
 [T] num ([T] num a) % (num b)	gets remainder of a / b
+
+Active if left input is:
 [T] num ([T] num a) ^ (num b)	raises a to the power of b
+
+Active if either input and condition is:
+[lin] num (num a) == (num b)	finds if numbers are equal
+[lin] num (num a) != (num b)	finds if numbers are not equal
+[lin] num (num a) > (num b)	finds if a is greater than b
+[lin] num (num a) < (num b)	finds if a is less than b
+[lin] num (num a) >= (num b)	finds if a is greater than or equal to b
+[lin] num (num a) <= (num b)	finds if a is less than or equal to b
+[lin] num (num a) || (num b)	finds if either number is not 0
+
+Active if both inputs and condition is:
+[lin] num (num a) && (num b)	finds if both numbers are not 0
 ```
 
 **Math**
