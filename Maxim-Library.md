@@ -105,7 +105,8 @@ Output is always active.
 
 ```
 [lin] num amplitude(num x)					calcules average amplitude of wave x
-[T] num delay([T] num x, num d, const num r=d)			returns x in d seconds
+[T] num delay([T] num x, num d, const num r)			returns x in d*r seconds (note: form is not delayed)
+[T] num delay([T] num x, const num d)				equivalent to `delay(x, 1, d)`
 [T] num next([T] num x)						returns x in the next sample
 [T/F] num hold([T] num x, num gate, [F] num else=0)		takes x on rising trig and returns it until trig falls
 [T/F] num accum([T] num x, num gate, [F] num base=0)		accumulates x while trig is on, else returns base
