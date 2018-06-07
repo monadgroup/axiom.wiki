@@ -4,7 +4,7 @@ The compiler currently has a single pass that emits to LLVM, however this makes 
  - Controls can have attached data and UI data (which is only included in the editor)
  - The runtime and editor can have a better way to introspect control state
  - Exports can output to multiple platforms
- - Exports can output a much more optimized version of the graph, where group nodes are flattened and controls are directly connected to their group (rather than through a pointer)
+ - Exports can output a much more optimized version of the graph, where group nodes are either flattened or de-duplicated, controls are directly connected to their group (rather than through a pointer)
 
 The MIR should take into account the following things:
 
