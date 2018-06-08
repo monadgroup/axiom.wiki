@@ -1,6 +1,9 @@
 The compiler currently has a single pass that emits to LLVM, however this makes things hard for many reasons. A two-pass architecture would be good for a few reasons:
 
- - Surface/extraction logic can be much neater with faster generated code
+ - Surface/extraction logic can be much neater with faster generated code and can make more sense to the user
+   - Currently whether a node should be active is validated per-node based on its inputs.
+   - It would be better to do this by finding all nodes in an "extracted group" and conditionally enabling/disabling all of them
+   - or, even better, actually allocating/freeing memory when a voice is pressed
  - Controls can have attached data and UI data (which is only included in the editor)
  - The runtime and editor can have a better way to introspect control state
  - Exports can output to multiple platforms
