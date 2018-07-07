@@ -1,0 +1,13 @@
+Axiom has a flexible audio backend system, allowing the implementation of a wide array of backends such as DAW plugins.
+
+Internally in Axiom, there are one or more "runtimes". A runtime is responsible for taking in the audio graph and providing functions to generate samples and access control values. There is always a single runtime for the main ('root' surface), and then possibly other runtimes for open modules. An audio backend only has access to the main runtime.
+
+The primary way of communicating with a runtime is through "portals" - these are values that the runtime internally reads to or writes from. Axiom provides a proxy for interfacing with runtime portals, in order to provide useful common behavior and a stable interface. This is the only way for an audio backend to interact with the runtime.
+
+A runtime's configuration refers to which portals it has setup - for example, a default configuration might have one input MIDI portal, and one output audio portal. Configurations are flexible through the editor (so you must account for them changing!) but an audio backend can provide a default configuration, for when a new project is created.
+
+Audio backends are responsible for starting the rest of Axiom. This means they must open the main window (or start it in a window provided by a host), and provide a handle to an audio backend object. This object must extend the following class:
+
+```cp
+*todo*
+```
