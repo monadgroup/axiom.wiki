@@ -9,5 +9,13 @@ A runtime's configuration refers to which portals it has setup - for example, a 
 Audio backends are responsible for starting the rest of Axiom. This means they must open the main window (or start it in a window provided by a host), and provide a handle to an audio backend object. This object must extend the following class:
 
 ```cp
-*todo*
+class AudioBackend {
+public:
+    NumValue *getAudioPortal(size_t portalId);
+    MidiValue *getMidiPortal(size_t portalId);
+
+    
+
+    virtual void handleConfigurationChange(AudioConfiguration newConfiguration) = 0;
+}
 ```
