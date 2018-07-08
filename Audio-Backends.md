@@ -14,13 +14,10 @@ Audio backends are responsible for starting the rest of Axiom. This means they m
 class AudioBackend {
 public:
     // Accessors for audio inputs and outputs
-    // Note: the pointer returned is always valid as long as the input/output ID is, however the target pointer
+    // Note: the pointer returned is always valid as long as the portal ID is, however the target pointer
     // may change at any time from the UI thread.
-    NumValue **getAutomation(size_t automationId);
-    NumValue **getAudioInput(size_t inputId);
-    NumValue **getAudioOutput(size_t outputId);
-    MidiValue **getMidiInput(size_t inputId);
-    MidiValue **getMidiOutput(size_t outputId);
+    NumValue **getAudioPortal(size_t portalId);
+    MidiValue **getMidiPortal(size_t portalId);
 
     // Queues a MIDI event to be input in a certain number of samples time. Should be called from the audio thread.
     void queueMidiEvent(size_t inSamples, size_t inputId, MidiEvent event);
