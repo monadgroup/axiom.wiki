@@ -35,5 +35,11 @@ public:
     // Note that this is not always called when the runtime is rebuilt, only if the rebuild results in a change in
     // configuration. Calls to `generate` will block while this method runs.
     virtual void handleConfigurationChange(AudioConfiguration newConfiguration) = 0;
+
+    // To be implemented by the audio backend, called from the UI thread when a new project is created to setup
+    // a default configuration. `handleConfigurationChange` will still be called after the runtime is built for the
+    // first time. The default implementation of this provides a configuration with one MIDI input and one audio
+    // output.
+    virtual AudioConfiguration createDefaultConfiguration();
 }
 ```
