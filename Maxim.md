@@ -14,7 +14,7 @@ Let's start by creating a node that adds numbers together. In a new Custom Node,
 out:num = a:num + b:num
 ```
 
-Here we're "declaring" three controls: `out`, `a` and `b`. These are all `num` controls, which means they'll appear as knobs on the node. We take the value of the `a` and `b` controls, add them together, and set the `out` control to that value.
+Here we're "declaring" three controls: `out`, `a` and `b`. These are all `num` controls, which means they'll appear as knobs on the node. We take the value of the `a` and `b` controls, add them together, and set the `out` control to that value. There are also some other controls like `:midi` (contains a list of MIDI events) and `:graph` (a graph editor), which you can read more about in the [[Language Reference|Maxim Reference#Controls]].
 
 **Example 2: complex calculations**
 
