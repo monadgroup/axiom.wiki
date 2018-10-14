@@ -48,7 +48,7 @@ out:num = freq:num ^ (val:num + 1) * scale:num * in:num
 */
 ```
 
-**Example 4: functions**
+**Example 5: functions**
 
 As the examples above show, we can use math operations to do calculations. But Maxim also exposes various "functions" which allow us to do some more complicated things. Let's say we want to find the bigger of two numbers, we can do that with the `max` function:
 
@@ -72,7 +72,16 @@ squareWave = sqrOsc(440 Hz)
 
 There are many more functions available, see the [[Language Reference|Maxim Reference#Functions]] for a full list.
 
-**Example 5: forms**
+**Example 6: global variables**
+
+Maxim provides a few global variables for common calculations. You can use these just like you would any other variable:
+
+ - `SAMPLE_RATE` is the current sample rate (normally 44100)
+ - `BPM` is the BPM of the project. In the standalone editor, this is always 60 beats. In the plugins, it's the same as your project's BPM.
+ - `PI` is the mathematical pi constant (i.e 3.1415...)
+ - `E` is the mathematical e constant (i.e 2.7182...)
+
+**Example 7: forms**
 
 In Maxim (and Axiom in general), each number has an implicit "form" - the type of value stored in the number. For example, by default a number has the `none` form, but numbers can also be `freq` (frequency in Hertz), `sec` (time in seconds), `q` (Q/resonance for filters), and many more (see the [[Language Reference|Maxim Reference#Forms]] for the full list).
 
@@ -89,7 +98,7 @@ out:num = 440 kHz
 # is the same as writing out:num = 440000 kHz
 ```
 
-**Example 6: conversions**
+**Example 8: conversions**
 
 Maxim provides a bunch of pre-defined conversions between numbers of different forms, which work similarly to functions. For example, we could make a node with this code:
 
