@@ -19,7 +19,10 @@ This document contains a complete listing of forms, conversions, controls, and f
  - [Conversions](#conversions)
  - [Operators](#operators)
    - [Math Operators](#math-operators)
+   - [Assignment Operators](#assignment-operators)
+   - [Unary Operators](#unary-operators)
    - [Logical Operators](#logical-operators)
+   - [Comparison Operators](#comparison-operators)
    - [Bitwise Operators](#bitwise-operators)
 
 ## Types
@@ -241,6 +244,25 @@ Operators are used to perform basic operations. The form of the result of an ope
 | Modulo | `a % b` | Calculates the modulo of `a` divided by `b`. |
 | Power | `a ^ b` | Raises `a` to the power of `b`. |
 
+### Assignment Operators
+
+| Signature | Description |
+| --- | --- |
+| `a = b` | Sets the variable `a` to have the value of `b`. |
+| `a += b` | Adds `b` to the value of the variable `a`. |
+| `a -= b` | Subtracts `b` from the value of the variable `a`. |
+| `a *= b` | Sets the variable `a` to be `a` multiplied by `b`. |
+| `a /= b` | Sets the variable `a` to be `a` divided by `b`. |
+| `a %= b` | Sets the variable `a` to be the modulo of `a` divided by `b`. |
+| `a ^= b` | Sets the variable `a` to be `a` to the power of `b`. |
+
+### Unary Operators
+
+| Signature | Description |
+| --- | --- |
+| `!a` | Returns 1 if `a` is zero, otherwise returns 0. |
+| `-a` | Inverts the sign of `a`. |
+
 ### Logical Operators
 
 All logical operators use zero for false and any non-zero value for true as the input. The output is either 0 or 1. Logical operators in Maxim are _not_ shortcut, meaning both sides are evaluated to calculate the result.
@@ -249,6 +271,17 @@ All logical operators use zero for false and any non-zero value for true as the 
 | --- | --- | --- |
 | And | `a && b` | Returns 1 if both `a` and `b` are non-zero, otherwise 0. |
 | Or | `a \|\| b` | Returns  1 if either `a` or `b` are non-zero, otherwise 0. |
+
+### Comparison Operators
+
+| Name | Signature | Description |
+| --- | --- | --- |
+| Equal | `a == b` | Returns 1 if `a` and `b` are equal, otherwise 0. |
+| Not Equal | `a != b` | Returns 1 if `a` and `b` are not equal, otherwise 0. |
+| Less Than | `a < b` | Returns 1 if `a` is less than `b`, otherwise 0. |
+| Greater Than | `a > b` | Returns 1 if `a` is greater than `b`, otherwise 0. |
+| Less Than or Equal To | `a <= b` | Returns 1 if `a` is less than or equal to `b`, otherwise 0. |
+| Greater Than or Equal To | `a >= b` | Returns 1 if `a` is greater than or equal to `b`, otherwise 0. |
 
 ### Bitwise Operators
 
