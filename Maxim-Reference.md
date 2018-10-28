@@ -8,7 +8,7 @@ This document contains a complete listing of forms, conversions, controls, and f
    - [`:num`](#num)
    - [`:midi`](#midi)
    - [`:graph`](#graph)
-   - [`:num[]` and `:midi[]`](num-and-midi)
+   - [`:num[]` and `:midi[]`](#num-and-midi)
  - [Functions](#functions)
    - [Math Functions](#math-functions)
    - [Filter Functions](#filter-functions)
