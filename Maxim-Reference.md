@@ -254,8 +254,8 @@ All logical operators use zero for false and any non-zero value for true as the 
 
 All bitwise operators convert their parameters to 32-bit integers before performing the operation.
 
-| Signature | Description |
-| --- | --- |
+| Name |Signature | Description |
+| --- | --- | --- |
 | Logical AND | `a & b` | Calculates the bitwise AND of the two values (the bits that are on in both integers). |
 | Logical OR | `a \| b` | Calculates the bitwise OR of the two values (the bits that are on in either integer). |
 | Logical XOR | `a ^^ b` | Calculates the bitwise XOR of the two values (the bits that are on in one integer, but not the other). |
