@@ -17,6 +17,10 @@ This document contains a complete listing of forms, conversions, controls, and f
    - [Utility Functions](#utility-functions)
  - [Forms](#forms)
  - [Conversions](#conversions)
+ - [Operators](#operators)
+   - [Math Operators](#math-operators)
+   - [Logical Operators](#logical-operators)
+   - [Bitwise Operators](#bitwise-operators)
 
 ## Types
 
@@ -24,7 +28,7 @@ There are a few different types of values in Maxim. You never need to explicitly
 
 | Name | Description |
 | --- | --- |
-| `num` | A numeric value, made up of a [form](#Forms) and a left and right channel value. |
+| `num` | A numeric value, made up of a [form](#Forms) and a left and right channel value (as 32-bit floating point values). |
 | `midi` | A list of up to 16 MIDI events occurring at this moment in time. |
 | `num[]` | An array of up to 32 `num` values, used for extraction/voices. |
 | `midi[]` | An array of up to 32 `midi` values, used for extraction/voices. |
@@ -221,3 +225,37 @@ The following conversions are available. If you try to perform a conversion that
 | `[control]` | `[secs]` | Remaps the control value to a number of seconds where 0 = 0 secs and 1 = 5 secs. |
 | `[freq]` | `[secs]` | Converts the amount of time by the given Hz value to the equivalent number of seconds. |
 | `[samples]` | `[secs]` | Converts the duration of the given number of samples to the equivalent number of seconds, taking into account the current sample rate. |
+
+## Operators
+
+Operators are used to perform basic operations. The form of the result of an operation is always the form of the left hand operand.
+
+### Math Operators
+
+| Name | Signature | Description |
+| --- | --- | --- |
+| Add | `a + b` | Adds the two numbers. |
+| Subtract | `a - b` | Subtracts `b` from `a`. |
+| Multiply | `a * b` | Multiplies the two numbers. |
+| Divide | `a / b` | Divides `a` by `b`. |
+| Modulo | `a % b` | Calculates the modulo of `a` divided by `b`. |
+| Power | `a ^ b` | Raises `a` to the power of `b`. |
+
+### Logical Operators
+
+All logical operators use zero for false and any non-zero value for true as the input. The output is either 0 or 1. Logical operators in Maxim are _not_ shortcut, meaning both sides are evaluated to calculate the result.
+
+| Name | Signature | Description |
+| --- | --- | --- |
+| And | `a && b` | Returns 1 if both `a` and `b` are non-zero, otherwise 0. |
+| Or | `a \|\| b` | Returns  1 if either `a` or `b` are non-zero, otherwise 0. |
+
+### Bitwise Operators
+
+All bitwise operators convert their parameters to 32-bit integers before performing the operation.
+
+| Signature | Description |
+| --- | --- |
+| Logical AND | `a & b` | Calculates the bitwise AND of the two values (the bits that are on in both integers). |
+| Logical OR | `a | b` | Calculates the bitwise OR of the two values (the bits that are on in either integer). |
+| Logical XOR | `a ^^ b` | Calculates the bitwise XOR of the two values (the bits that are on in one integer, but not the other). |
