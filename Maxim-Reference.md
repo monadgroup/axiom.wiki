@@ -257,5 +257,5 @@ All bitwise operators convert their parameters to 32-bit integers before perform
 | Signature | Description |
 | --- | --- |
 | Logical AND | `a & b` | Calculates the bitwise AND of the two values (the bits that are on in both integers). |
-| Logical OR | `a | b` | Calculates the bitwise OR of the two values (the bits that are on in either integer). |
+| Logical OR | `a \| b` | Calculates the bitwise OR of the two values (the bits that are on in either integer). |
 | Logical XOR | `a ^^ b` | Calculates the bitwise XOR of the two values (the bits that are on in one integer, but not the other). |
