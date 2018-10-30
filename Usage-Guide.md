@@ -1,3 +1,7 @@
+_A more detailed Usage Guide is coming soon, stay tuned!_
+
+Thanks for checking out Axiom!
+
 To start creating an instrument, take a look at the module library at the
 bottom of the screen. Modules are re-usable components that you can drag and
 drop into your project, and you can even save your own. Modules are made up of
@@ -30,3 +34,5 @@ of controls that extract any connected nodes - meaning the connected nodes
 are duplicated and can operate at the same time (e.g. for polyphony).
 Extractor controls appear like circles with spokes. Extracted nodes have a
 thicker outline.
+
+Got questions? Found bugs? Have feature suggestions? [Submit an issue](https://github.com/monadgroup/axiom/issues) and we'll have a look as soon as possible.
