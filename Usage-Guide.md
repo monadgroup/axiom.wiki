@@ -13,8 +13,8 @@ value is changed, any connected (directly or indirectly) controls will change.
 
 Part of the power of Axiom comes in its scripting language, Maxim. When you
 right click on a node surface, you have the option to create a "Custom Node".
-By double clicking on this node, you can enter code. Check out the wiki page
-on Maxim (https://github.com/monadgroup/axiom/wiki/Maxim) to learn the
+By double clicking on this node, you can enter code. Check out the [wiki page
+on Maxim](https://github.com/monadgroup/axiom/wiki/Maxim) to learn the
 language. Every module is built with custom nodes - you can edit them to your
 hearts content!
 
