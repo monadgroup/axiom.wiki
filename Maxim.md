@@ -6,7 +6,7 @@ Every single built-in module is built with custom nodes (or custom nodes inside 
 
 The Maxim language is very simple. If you've ever programmed before, you'll see some similar constructs come up, like variables and functions. If not, don't worry, the language is easy to understand.
 
-**Example 1: adding two numbers together**
+### Example 1: adding two numbers together
 
 Let's start by creating a node that adds numbers together. In a new Custom Node, enter the following code:
 
@@ -16,7 +16,7 @@ out:num = a:num + b:num
 
 Here we're "declaring" three controls: `out`, `a` and `b`. These are all `num` controls, which means they'll appear as knobs on the node. We take the value of the `a` and `b` controls, add them together, and set the `out` control to that value. There are also some other controls like `:midi` (contains a list of MIDI events) and `:graph` (a graph editor), which you can read more about in the [[Language Reference|Maxim Reference#Controls]].
 
-**Example 2: complex calculations**
+### Example 2: complex calculations
 
 We can use the normal rules of mathematics to do more complicated things, like raising `a` to the power of `b + 1`:
 
@@ -24,7 +24,7 @@ We can use the normal rules of mathematics to do more complicated things, like r
 out:num = a:num ^ (b:num + 1)
 ```
 
-**Example 3: using variables**
+### Example 3: using variables
 
 What if we have a really long chain of operators and want to split things over multiple lines to read? For that we can use variables:
 
@@ -34,7 +34,7 @@ normalizedVal = offsetVal * scale:num
 out:num = normalizedVal * in:num
 ```
 
-**Example 4: comments**
+### Example 4: comments
 
 We can put comments in our code, which are ignored by the language and only serve to tell you, or other humans reading the code, what's going on:
 
@@ -48,7 +48,7 @@ out:num = freq:num ^ (val:num + 1) * scale:num * in:num
 */
 ```
 
-**Example 5: functions**
+### Example 5: functions
 
 As the examples above show, we can use math operations to do calculations. But Maxim also exposes various "functions" which allow us to do some more complicated things. Let's say we want to find the bigger of two numbers, we can do that with the `max` function:
 
@@ -72,7 +72,7 @@ squareWave = sqrOsc(440 Hz)
 
 There are many more functions available, see the [[Language Reference|Maxim Reference#Functions]] for a full list.
 
-**Example 6: global variables**
+### Example 6: global variables
 
 Maxim provides a few global variables for common calculations. You can use these just like you would any other variable:
 
@@ -81,7 +81,7 @@ Maxim provides a few global variables for common calculations. You can use these
  - `PI` is the mathematical pi constant (i.e 3.1415...)
  - `E` is the mathematical e constant (i.e 2.7182...)
 
-**Example 7: forms**
+### Example 7: forms
 
 In Maxim (and Axiom in general), each number has an implicit "form" - the type of value stored in the number. For example, by default a number has the `none` form, but numbers can also be `freq` (frequency in Hertz), `sec` (time in seconds), `q` (Q/resonance for filters), and many more (see the [[Language Reference|Maxim Reference#Forms]] for the full list).
 
@@ -98,7 +98,7 @@ out:num = 440 kHz
 # is the same as writing out:num = 440000 kHz
 ```
 
-**Example 8: conversions**
+### Example 8: conversions
 
 Maxim provides a bunch of pre-defined conversions between numbers of different forms, which work similarly to functions. For example, we could make a node with this code:
 
