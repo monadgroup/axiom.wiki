@@ -107,13 +107,21 @@ All numeric functions work on both channels. For example, `cos(x)` returns a num
 | `asin(x: num) -> num` | Computes the arcsine of `x`. Return value has the same form as the input. |
 | `atan(x: num) -> num` | Computes the arctangent of `x`. Return value has the same form as the input. |
 | `atan2(y: num, x: num) -> num` | Computes the arctangent of `y / x`. Return value has the same form as `y`. |
+| `sinh(x: num) -> num` | Computes the hyperbolic sine of `x`. Return value has the same form as the input. |
+| `cosh(x: num) -> num` | Computes the hyperbolic cosine of `x`. Return value has the same form as the input. |
+| `tanh(x: num) -> num` | Computes the hyperbolic tangent of `x`. Return value has the same form as the input. |
 | `hypot(x: num, y: num) -> num` | Computes the length of the hypotenuse with width `x` and height `y`. Return value has the same form as `x`. |
 | `log(x: num) -> num` | Computes the base-e logarithm of `x`. Return value has the same form as the input. |
 | `log2(x: num) -> num` | Computes the base-2 logarithm of `x`. Return value has the same form as the input. |
 | `log10(x: num) -> num` | Computes the base-10 logarithm of `x`. Return value has the same form as the input. |
+| `exp(x: num) -> num` | Computes `e^x`. Return value has the same form as the input. |
+| `exp2(x: num) -> num` | Computes `2^x`. Return value has the same form as the input. |
+| `exp10(x: num) -> num` | Computes `10^x`. Return value has the same form as the input. |
 | `sqrt(x:num) -> num` | Computes the square root of `x`. Return value has the same form as the input. |
 | `ceil(x: num) -> num` | Computes the next biggest integer of `x`. Return value has the same form as the input. |
 | `floor(x: num) -> num` | Computes the next lowest integer of `x`. Return value has the same form as the input. |
+| `round(x: num) -> num` | Computes the closest integer to `x`. Return value has the same form as the input. |
+| `fract(x: num) -> num` | Returns the fractional component of `x`. Return value has the same form as the input. |
 | `abs(x: num) -> num` | Returns `x` as a positive number. Return value has the same form as the input. |
 | `toRad(x: num) -> num` | Converts `x` as degrees into radians. Return value has the same form as the input. |
 | `toDeg(x: num) -> num` | Converts `x` as radians into degrees. Return value has the same form as the input. |
@@ -164,6 +172,7 @@ All numeric functions work on both channels. For example, `cos(x)` returns a num
 
 | Signature | Description |
 | --- | --- |
+| `adsr(trig: num, a: num, d: num, s: num, r: num) -> num` | Returns the current value of an ADSR curve. |
 | `next(x: num) -> num` | Returns `x` on the next sample. |
 | `delay(in: num, delay: num, reserve?: num) -> num` | Delays `in` by the provided number of seconds. Changing the delay is costly - if you want to change it often, pass in a maximum delay time as `reserve`, then the amount of it to use between 0 and 1 as `delay`. Form of the return value is form of `in` at the current time - the form isn't delayed. |
 | `amplitude(x: num) -> num` | Approximates the amplitude of `x`. Form of the return value is `[amp]`. |
